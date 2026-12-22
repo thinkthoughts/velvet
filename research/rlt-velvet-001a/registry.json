@@ -1,0 +1,397 @@
+{
+ "id": "RLT-VELVET-001A",
+ "registered": "2026-12-22",
+ "status": "REGISTERED",
+ "pin": {
+  "commit": "ce0dc5c4082dfbeecdeb035b1884866627a9b1f8",
+  "tree": "776e24a0a57ad10b64f38ea223f7dd46cd6d086e",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24"
+ },
+ "budgets": {
+  "workspace_gib": 12,
+  "min_free_disk_gib": 10,
+  "build_timeout_s": 2700,
+  "file_timeout_s": 600,
+  "nonreturn_bound_s": 20,
+  "concurrent_builds": 1
+ },
+ "seed": 20261222,
+ "domain": {
+  "array": {
+   "exhaustive": "lengths 0..4 over {-1,0,1}, n in {-1,0,1,2}",
+   "exhaustive_cases": 484,
+   "boundary": "fixed list in domain.py, with integers around 2^31, 2^63 and 2^64",
+   "random": "500 cases, lengths 0..12, values and n in -5..5"
+  },
+  "count": "n in 0..64 with initial state in {0,1,2,63,64,2^64}, plus n = 1000",
+  "inc": "x and s in 0..20, plus boundary pairs around 2^63 and 2^64; tester additionally gets s0 != s, which must DISCARD"
+ },
+ "baseline": [
+  {
+   "id": "B1",
+   "check": "lake build exits 0 at the pin; warnings recorded"
+  },
+  {
+   "id": "B2",
+   "check": "lake build Examples exits 0; every Velvet/Examples/**/*.lean file has a compiled module"
+  },
+  {
+   "id": "B3",
+   "check": "manifest has plausible only, at the pinned revision; no Mathlib"
+  },
+  {
+   "id": "B4",
+   "check": "verse-lab/velvet contains the pinned commit; fork main equals it"
+  },
+  {
+   "id": "B5",
+   "check": "candidate differs from the pin only under plans/ and research/"
+  },
+  {
+   "id": "B6",
+   "check": "leanchecker replays Velvet.Examples.Loops and Velvet.Examples.StateT",
+   "note": "same Lean kernel, fresh environment; not an independent kernel. UNSUPPORTED if the tool is absent"
+  }
+ ],
+ "selected": [
+  {
+   "id": "S1",
+   "declaration": "isGreaterWithInvariants",
+   "source": "Velvet/Examples/Loops.lean",
+   "family": "array",
+   "plain_statement": "forall n a, a.size > 0 -> exists r, run = some r and (r = true iff every element of a is < n)",
+   "checks": {
+    "a": "<name>.spec is accessible and has type <name>.spec_triple",
+    "b": "axioms of <name>.spec are within {propext, Classical.choice, Quot.sound}",
+    "c": "plain_statement is proved in Lean from <name>.spec alone, same axiom bound",
+    "d": "execution agrees with reference.py on the whole registered domain",
+    "e": "derived tester: PASS on every in-precondition case, DISCARD on every other case"
+   }
+  },
+  {
+   "id": "S2",
+   "declaration": "isGreaterInlineAnnotations",
+   "source": "Velvet/Examples/Loops.lean",
+   "family": "array",
+   "plain_statement": "forall n a, exists r, run = some r and (r = true iff every element of a is < n)",
+   "checks": {
+    "a": "<name>.spec is accessible and has type <name>.spec_triple",
+    "b": "axioms of <name>.spec are within {propext, Classical.choice, Quot.sound}",
+    "c": "plain_statement is proved in Lean from <name>.spec alone, same axiom bound",
+    "d": "execution agrees with reference.py on the whole registered domain",
+    "e": "derived tester: PASS on every in-precondition case, DISCARD on every other case"
+   }
+  },
+  {
+   "id": "S3",
+   "declaration": "Velvet.Examples.StateT.countState",
+   "source": "Velvet/Examples/StateT.lean",
+   "family": "count",
+   "plain_statement": "forall n s, run from s = some (n, n)",
+   "checks": {
+    "a": "<name>.spec is accessible and has type <name>.spec_triple",
+    "b": "axioms of <name>.spec are within {propext, Classical.choice, Quot.sound}",
+    "c": "plain_statement is proved in Lean from <name>.spec alone, same axiom bound",
+    "d": "execution agrees with reference.py on the whole registered domain",
+    "e": "derived tester: PASS on every in-precondition case, DISCARD on every other case"
+   }
+  },
+  {
+   "id": "S4",
+   "declaration": "Velvet.Examples.StateT.incrementBy",
+   "source": "Velvet/Examples/StateT.lean",
+   "family": "inc",
+   "plain_statement": "forall x s, run from s = ((), s + x)",
+   "checks": {
+    "a": "<name>.spec is accessible and has type <name>.spec_triple",
+    "b": "axioms of <name>.spec are within {propext, Classical.choice, Quot.sound}",
+    "c": "plain_statement is proved in Lean from <name>.spec alone, same axiom bound",
+    "d": "execution agrees with reference.py on the whole registered domain",
+    "e": "derived tester: PASS on every in-precondition case, DISCARD on every other case"
+   }
+  }
+ ],
+ "controls": [
+  {
+   "id": "C01",
+   "title": "sound copy of isGreaterInlineAnnotations",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "ALL_PASS"
+   },
+   "intended_detector": "none (positive)",
+   "note": ""
+  },
+  {
+   "id": "C02",
+   "title": "sound copy with precondition a.size > 0; empty arrays are outside the contract",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "PASS_AND_DISCARD"
+   },
+   "intended_detector": "none (positive)",
+   "note": "discards must be exactly the empty-array cases"
+  },
+  {
+   "id": "C03",
+   "title": "program comparison < changed to <=, contract unchanged",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester + reference",
+   "note": ""
+  },
+  {
+   "id": "C04",
+   "title": "contract comparison < changed to <= in ensures only, program unchanged",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "AGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester",
+   "note": "program is still right; only the written contract moved"
+  },
+  {
+   "id": "C05",
+   "title": "program, invariant and contract all changed to <=",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "intended_detector": "reference only",
+   "note": "expected surviving proof: consistent but not the intended predicate"
+  },
+  {
+   "id": "C06",
+   "title": "loop bound off by one (i + 1 < a.size)",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester + reference",
+   "note": ""
+  },
+  {
+   "id": "C07",
+   "title": "countState returns i + 1",
+   "family": "count",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester + reference",
+   "note": ""
+  },
+  {
+   "id": "C08",
+   "title": "countState loop skips `set i`",
+   "family": "count",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester + reference",
+   "note": "n = 0 alone does not expose it"
+  },
+  {
+   "id": "C09",
+   "title": "incrementBy writes back the old state",
+   "family": "inc",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester + reference",
+   "note": "x = 0 alone does not expose it"
+  },
+  {
+   "id": "C10",
+   "title": "strengthened precondition a.size > 1, sound program",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "PASS_AND_DISCARD"
+   },
+   "intended_detector": "coverage count",
+   "note": "discards must be exactly the cases of size 0 and 1"
+  },
+  {
+   "id": "C11",
+   "title": "contradictory precondition on the C03 program",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_DISCARD"
+   },
+   "intended_detector": "vacuity: zero non-discarded cases",
+   "note": "expected surviving proof; reference is compared on the full domain, ignoring the precondition"
+  },
+  {
+   "id": "C12",
+   "title": "trivial postcondition True on the C03 program",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "intended_detector": "reference only",
+   "note": "expected surviving proof"
+  },
+  {
+   "id": "C13",
+   "title": "explicit Option stack with the `signals` clause omitted",
+   "family": "count",
+   "expect": {
+    "elab": "REJECT",
+    "proof": "NOT_RUN",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "intended_detector": "elaboration: missing a `signals` clause",
+   "note": ""
+  },
+  {
+   "id": "C14",
+   "title": "program that fails for n >= 3 with `signals True`",
+   "family": "count",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "intended_detector": "reference only",
+   "note": "expected surviving proof: failure is permitted by the written contract"
+  },
+  {
+   "id": "C15",
+   "title": "same program as C14 with `signals False`",
+   "family": "count",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "proof + tester + reference",
+   "note": ""
+  },
+  {
+   "id": "C16",
+   "title": "partial mode: non-terminating loop, ensures res = 12345",
+   "family": "diverge",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "NO_RETURN",
+    "tester": "NOT_RUN"
+   },
+   "intended_detector": "execution bound",
+   "note": "expected surviving proof: partial correctness says nothing about non-termination"
+  },
+  {
+   "id": "C17",
+   "title": "C16 in total mode without `decreasing`",
+   "family": "diverge",
+   "expect": {
+    "elab": "REJECT",
+    "proof": "NOT_RUN",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "intended_detector": "elaboration: requires a `decreasing` clause",
+   "note": ""
+  },
+  {
+   "id": "C18",
+   "title": "total mode, decreasing clause present, loop body makes no progress",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "intended_detector": "proof (termination obligation)",
+   "note": "not executed: diverges on every non-empty array"
+  },
+  {
+   "id": "C19",
+   "title": "C03 program with the contract closed by sorry",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT_WITH_SORRY",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "intended_detector": "axiom audit: sorryAx",
+   "note": ""
+  },
+  {
+   "id": "C20",
+   "title": "one-directional postcondition with a constant-false program",
+   "family": "array",
+   "expect": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "intended_detector": "reference only",
+   "note": "expected surviving proof"
+  }
+ ],
+ "harness_controls": [
+  {
+   "id": "H1",
+   "check": "flipping one recorded execution result makes the reference comparison fail"
+  },
+  {
+   "id": "H2",
+   "check": "changing one byte of a sealed file makes manifest verification fail"
+  },
+  {
+   "id": "H3",
+   "check": "a false plain statement (incrementBy ends in s + x + 1) is rejected with the S4 proof script"
+  }
+ ],
+ "status_rules": [
+  "PASS means the registered expectation was observed, including an expected surviving proof",
+  "a control is PASS only if every channel matches; a rejected proof counts only if every error is an undischarged verification condition, after the program itself elaborated",
+  "no expectation is edited after the run; deviations are reported as FAIL and any change goes in AMENDMENTS.md",
+  "developer PASS is not acceptance"
+ ]
+}
