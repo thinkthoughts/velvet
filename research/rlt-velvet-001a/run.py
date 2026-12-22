@@ -188,8 +188,9 @@ results["baseline"]["B5"] = verdict(not stray, stray=stray)
 pkg = base / ".lake/packages/plausible"
 subprocess.run(["git", "clone", "-q", PLAUSIBLE, str(pkg)], check=True)
 git("checkout", "-q", "--detach", PIN["plausible"], cwd=pkg)
-if args.wrap:  # the wrapped user must be able to write build output
-    subprocess.run(["chmod", "-R", "a+rwX", str(args.work)], check=True)
+if args.wrap:  # the wrapped user owns the build tree, as Lake's git checks require
+    owner = subprocess.run([*shlex.split(args.wrap), "id", "-u"], check=True, text=True, capture_output=True).stdout.strip()
+    subprocess.run(["chown", "-R", owner, str(args.work)], check=True)
 
 _, version = run("lean-version", ["lean", "--version"], 60)
 code, text = run("build-root", ["lake", "build"], BUD["build_timeout_s"])
@@ -201,6 +202,9 @@ results["baseline"]["B2"] = verdict(code == 0 and not missing, exit=code, exampl
                                     warnings=len(re.findall(r"^warning:", text, re.M)),
                                     warning_files=sorted(set(re.findall(r"^warning: (\S+?\.lean)", text, re.M))),
                                     uses_sorry=len(re.findall(r"declaration uses .sorry", text)))
+if results["baseline"]["B1"]["status"] != "PASS" or results["baseline"]["B2"]["status"] != "PASS":
+    (args.out / "results.json").write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
+    sys.exit("BLOCKED: the baseline build did not pass, so no contract or control was run")
 if not (args.lean_bin / "leanchecker").exists():
     results["baseline"]["B6"] = dict(status="UNSUPPORTED")
 else:
