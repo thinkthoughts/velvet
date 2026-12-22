@@ -1,0 +1,1 @@
+{"caption":"","data":"missing a `signals` clause for\n  Unit → Prop","endPos":{"column":10,"line":22},"fileName":"$WORK/scratch/C13.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":9},"severity":"error"}

@@ -1,0 +1,14 @@
+isGreaterWithInvariants.spec : ∀ (n : Int) (a : Array Int),
+  ⦃ ⌜⟪size_gt_0 : a.size > 0⟫⌝ ⦄ isGreaterWithInvariants n a ⦃ fun result =>
+    ⌜⟪ensures1 : result = true ↔ ∀ (i : Nat), i < a.size → a[i]! < n⟫⌝; fun x => ⌜⟪termination_semantics : False⟫⌝ ⦄
+
+isGreaterInlineAnnotations.spec : ∀ (n : Int) (a : Array Int),
+  ⦃ ⌜⟪precond : True⟫⌝ ⦄ isGreaterInlineAnnotations n a ⦃ fun result =>
+    ⌜⟪postcond : result = true ↔ ∀ (i : Nat), i < a.size → a[i]! < n⟫⌝; fun x => ⌜⟪termination_semantics : False⟫⌝ ⦄
+
+countState.spec : ∀ (n : Nat),
+  ⦃ fun s => ⌜⟪requires1 : True⟫⌝ ⦄ countState n ⦃ fun res s => ⌜⟪ensures1 : res = n ∧ s = n⟫⌝; fun x =>
+    ⌜⟪signals1 : False⟫⌝ ⦄
+
+incrementBy.spec : ∀ (x s₀ : Nat),
+  ⦃ fun s => ⌜⟪requires1 : s = s₀⟫⌝ ⦄ incrementBy x ⦃ fun res s => ⌜⟪ensures1 : s = s₀ + x⟫⌝; estack⟨⟩ ⦄

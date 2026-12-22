@@ -1,0 +1,1102 @@
+{
+ "baseline": {
+  "B1": {
+   "exit": 0,
+   "status": "PASS",
+   "warnings": 0
+  },
+  "B2": {
+   "example_files": 34,
+   "exit": 0,
+   "missing": [],
+   "status": "PASS",
+   "uses_sorry": 0,
+   "warning_files": [
+    "Velvet/Examples/VelvetAndIntrinsicVerification.lean"
+   ],
+   "warnings": 6
+  },
+  "B3": {
+   "packages": [
+    "plausible"
+   ],
+   "status": "PASS"
+  },
+  "B4": {
+   "fork_main_equals_pin": true,
+   "status": "PASS",
+   "upstream_contains_pin": true
+  },
+  "B5": {
+   "status": "PASS",
+   "stray": []
+  },
+  "B6": {
+   "exit": 0,
+   "kernel": "same Lean kernel",
+   "status": "PASS"
+  }
+ },
+ "controls": {
+  "C01": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 0,
+    "tester": {
+     "discard": 0,
+     "fail": 0,
+     "pass": 1018
+    },
+    "witnesses": []
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "ALL_PASS"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "ALL_PASS"
+   },
+   "status": "PASS",
+   "title": "sound copy of isGreaterInlineAnnotations"
+  },
+  "C02": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 0,
+    "tester": {
+     "discard": 45,
+     "fail": 0,
+     "pass": 973
+    },
+    "witnesses": []
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "PASS_AND_DISCARD"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "PASS_AND_DISCARD"
+   },
+   "status": "PASS",
+   "title": "sound copy with precondition a.size > 0; empty arrays are outside the contract"
+  },
+  "C03": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 1018,
+    "mismatches": 175,
+    "tester": {
+     "discard": 0,
+     "fail": 175,
+     "pass": 843
+    },
+    "undischarged_clauses": [
+     "invariant ok_iff_prefix: ok = true ↔ (∀ j : Nat, j < i → a[j]! < n)"
+    ],
+    "witnesses": [
+     {
+      "case": "-1;-1",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "0;0",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "1;1",
+      "got": "some true",
+      "want": "some false"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "program comparison < changed to <=, contract unchanged"
+  },
+  "C04": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 1018,
+    "mismatches": 0,
+    "tester": {
+     "discard": 0,
+     "fail": 175,
+     "pass": 843
+    },
+    "undischarged_clauses": [
+     "ensures postcond: result = true ↔ (∀ i : Nat, i < a.size → a[i]! ≤ n)"
+    ],
+    "witnesses": []
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "AGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "AGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "contract comparison < changed to <= in ensures only, program unchanged"
+  },
+  "C05": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 175,
+    "tester": {
+     "discard": 0,
+     "fail": 0,
+     "pass": 1018
+    },
+    "witnesses": [
+     {
+      "case": "-1;-1",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "0;0",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "1;1",
+      "got": "some true",
+      "want": "some false"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "status": "PASS",
+   "title": "program, invariant and contract all changed to <="
+  },
+  "C06": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 1018,
+    "mismatches": 84,
+    "tester": {
+     "discard": 0,
+     "fail": 84,
+     "pass": 934
+    },
+    "undischarged_clauses": [
+     "done_with loop_done: a.size ≤ i"
+    ],
+    "witnesses": [
+     {
+      "case": "-1;-1",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "-1;0",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "0;0",
+      "got": "some true",
+      "want": "some false"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "loop bound off by one (i + 1 < a.size)"
+  },
+  "C07": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 391,
+    "mismatches": 391,
+    "tester": {
+     "discard": 0,
+     "fail": 391,
+     "pass": 0
+    },
+    "undischarged_clauses": [
+     "ensures (s : Nat) => res = n ∧ s = n"
+    ],
+    "witnesses": [
+     {
+      "case": "0;0",
+      "got": "some 1 0",
+      "want": "some 0 0"
+     },
+     {
+      "case": "0;1",
+      "got": "some 1 0",
+      "want": "some 0 0"
+     },
+     {
+      "case": "0;2",
+      "got": "some 1 0",
+      "want": "some 0 0"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "countState returns i + 1"
+  },
+  "C08": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 391,
+    "mismatches": 385,
+    "tester": {
+     "discard": 0,
+     "fail": 385,
+     "pass": 6
+    },
+    "undischarged_clauses": [
+     "invariant state_tracks : (fun s : Nat => s = i ∧ i ≤ n)"
+    ],
+    "witnesses": [
+     {
+      "case": "1;0",
+      "got": "some 1 0",
+      "want": "some 1 1"
+     },
+     {
+      "case": "1;1",
+      "got": "some 1 0",
+      "want": "some 1 1"
+     },
+     {
+      "case": "1;2",
+      "got": "some 1 0",
+      "want": "some 1 1"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "countState loop skips `set i`"
+  },
+  "C09": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 471,
+    "mismatches": 445,
+    "tester": {
+     "discard": 25,
+     "fail": 425,
+     "pass": 21
+    },
+    "undischarged_clauses": [
+     "ensures (s : Nat) => s = s₀ + x"
+    ],
+    "witnesses": [
+     {
+      "case": "1;0;0",
+      "got": "0",
+      "want": "1"
+     },
+     {
+      "case": "1;1;1",
+      "got": "1",
+      "want": "2"
+     },
+     {
+      "case": "1;2;2",
+      "got": "2",
+      "want": "3"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "incrementBy writes back the old state"
+  },
+  "C10": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 0,
+    "tester": {
+     "discard": 110,
+     "fail": 0,
+     "pass": 908
+    },
+    "witnesses": []
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "PASS_AND_DISCARD"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "AGREE",
+    "tester": "PASS_AND_DISCARD"
+   },
+   "status": "PASS",
+   "title": "strengthened precondition a.size > 1, sound program"
+  },
+  "C11": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 175,
+    "tester": {
+     "discard": 1018,
+     "fail": 0,
+     "pass": 0
+    },
+    "witnesses": [
+     {
+      "case": "-1;-1",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "0;0",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "1;1",
+      "got": "some true",
+      "want": "some false"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_DISCARD"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_DISCARD"
+   },
+   "status": "PASS",
+   "title": "contradictory precondition on the C03 program"
+  },
+  "C12": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 175,
+    "tester": {
+     "discard": 0,
+     "fail": 0,
+     "pass": 1018
+    },
+    "witnesses": [
+     {
+      "case": "-1;-1",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "0;0",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "1;1",
+      "got": "some true",
+      "want": "some false"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "status": "PASS",
+   "title": "trivial postcondition True on the C03 program"
+  },
+  "C13": {
+   "detail": {
+    "error": "missing a `signals` clause for"
+   },
+   "expected": {
+    "elab": "REJECT",
+    "proof": "NOT_RUN",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "observed": {
+    "elab": "REJECT",
+    "proof": "NOT_RUN",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "status": "PASS",
+   "title": "explicit Option stack with the `signals` clause omitted"
+  },
+  "C14": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 391,
+    "mismatches": 373,
+    "tester": {
+     "discard": 0,
+     "fail": 0,
+     "pass": 391
+    },
+    "witnesses": [
+     {
+      "case": "3;0",
+      "got": "none",
+      "want": "some 3 3"
+     },
+     {
+      "case": "3;1",
+      "got": "none",
+      "want": "some 3 3"
+     },
+     {
+      "case": "3;2",
+      "got": "none",
+      "want": "some 3 3"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "status": "PASS",
+   "title": "program that fails for n >= 3 with `signals True`"
+  },
+  "C15": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 391,
+    "mismatches": 373,
+    "tester": {
+     "discard": 0,
+     "fail": 373,
+     "pass": 18
+    },
+    "undischarged_clauses": [
+     "signals False"
+    ],
+    "witnesses": [
+     {
+      "case": "3;0",
+      "got": "none",
+      "want": "some 3 3"
+     },
+     {
+      "case": "3;1",
+      "got": "none",
+      "want": "some 3 3"
+     },
+     {
+      "case": "3;2",
+      "got": "none",
+      "want": "some 3 3"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "same program as C14 with `signals False`"
+  },
+  "C16": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "execution": "exit 0"
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "NO_RETURN",
+    "tester": "NOT_RUN"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "UNEXPECTED",
+    "tester": "NOT_RUN"
+   },
+   "status": "FAIL",
+   "title": "partial mode: non-terminating loop, ensures res = 12345"
+  },
+  "C17": {
+   "detail": {
+    "error": "`while` requires a `decreasing` clause in total correctness; add `decreasing <measure>` or use partial correctness"
+   },
+   "expected": {
+    "elab": "REJECT",
+    "proof": "NOT_RUN",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "observed": {
+    "elab": "REJECT",
+    "proof": "NOT_RUN",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "status": "PASS",
+   "title": "C16 in total mode without `decreasing`"
+  },
+  "C18": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "undischarged_clauses": [
+     "decreasing by_size: a.size - i"
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "REJECT",
+    "reference": "NOT_RUN",
+    "tester": "NOT_RUN"
+   },
+   "status": "PASS",
+   "title": "total mode, decreasing clause present, loop body makes no progress"
+  },
+  "C19": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext",
+     "sorryAx"
+    ],
+    "cases": 1018,
+    "mismatches": 175,
+    "tester": {
+     "discard": 0,
+     "fail": 175,
+     "pass": 843
+    },
+    "witnesses": [
+     {
+      "case": "-1;-1",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "0;0",
+      "got": "some true",
+      "want": "some false"
+     },
+     {
+      "case": "1;1",
+      "got": "some true",
+      "want": "some false"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT_WITH_SORRY",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT_WITH_SORRY",
+    "reference": "DISAGREE",
+    "tester": "SOME_FAIL"
+   },
+   "status": "PASS",
+   "title": "C03 program with the contract closed by sorry"
+  },
+  "C20": {
+   "detail": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "cases": 1018,
+    "mismatches": 275,
+    "tester": {
+     "discard": 0,
+     "fail": 0,
+     "pass": 1018
+    },
+    "witnesses": [
+     {
+      "case": "-1;",
+      "got": "some false",
+      "want": "some true"
+     },
+     {
+      "case": "0;",
+      "got": "some false",
+      "want": "some true"
+     },
+     {
+      "case": "1;",
+      "got": "some false",
+      "want": "some true"
+     }
+    ]
+   },
+   "expected": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "observed": {
+    "elab": "ACCEPT",
+    "proof": "ACCEPT",
+    "reference": "DISAGREE",
+    "tester": "ALL_PASS"
+   },
+   "status": "PASS",
+   "title": "one-directional postcondition with a constant-false program"
+  }
+ },
+ "developer_verdict": "DEVELOPER FAIL OR PARTIAL",
+ "diagnostics_not_counted": {
+  "D1_velvet": {
+   "axioms": {
+    "RLT.Case.unused_ne": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "elaborates": true,
+   "runs": {
+    "tester": "returned Velvet.Testing.TestVerdict.fail",
+    "unused": "returned (some 0)",
+    "upstream-spin": "returned (some 0)",
+    "used": "TIMEOUT"
+   }
+  },
+  "D2_plain_lean": {
+   "axioms": {
+    "unused_eq": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   },
+   "elaborates": true,
+   "runs": {
+    "main": "returned (some 0)"
+   }
+  }
+ },
+ "harness_controls": {
+  "H1": {
+   "status": "PASS"
+  },
+  "H2": {
+   "status": "PASS"
+  },
+  "H3": {
+   "errors": [
+    "Type mismatch"
+   ],
+   "status": "PASS"
+  }
+ },
+ "id": "RLT-VELVET-001A",
+ "pin": {
+  "commit": "ce0dc5c4082dfbeecdeb035b1884866627a9b1f8",
+  "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "tree": "776e24a0a57ad10b64f38ea223f7dd46cd6d086e"
+ },
+ "selected": {
+  "S1": {
+   "checks": {
+    "a": {
+     "status": "PASS"
+    },
+    "b": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "c": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "d": {
+     "cases": 1018,
+     "mismatches": 0,
+     "outside_precondition": 45,
+     "status": "PASS",
+     "witnesses": []
+    },
+    "e": {
+     "status": "PASS",
+     "tester": {
+      "discard": 45,
+      "fail": 0,
+      "pass": 973
+     }
+    }
+   },
+   "declaration": "isGreaterWithInvariants",
+   "status": "PASS"
+  },
+  "S2": {
+   "checks": {
+    "a": {
+     "status": "PASS"
+    },
+    "b": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "c": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "d": {
+     "cases": 1018,
+     "mismatches": 0,
+     "outside_precondition": 0,
+     "status": "PASS",
+     "witnesses": []
+    },
+    "e": {
+     "status": "PASS",
+     "tester": {
+      "discard": 0,
+      "fail": 0,
+      "pass": 1018
+     }
+    }
+   },
+   "declaration": "isGreaterInlineAnnotations",
+   "status": "PASS"
+  },
+  "S3": {
+   "checks": {
+    "a": {
+     "status": "PASS"
+    },
+    "b": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "c": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "d": {
+     "cases": 391,
+     "mismatches": 0,
+     "outside_precondition": 0,
+     "status": "PASS",
+     "witnesses": []
+    },
+    "e": {
+     "status": "PASS",
+     "tester": {
+      "discard": 0,
+      "fail": 0,
+      "pass": 391
+     }
+    }
+   },
+   "declaration": "Velvet.Examples.StateT.countState",
+   "status": "PASS"
+  },
+  "S4": {
+   "checks": {
+    "a": {
+     "status": "PASS"
+    },
+    "b": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "c": {
+     "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "status": "PASS"
+    },
+    "d": {
+     "cases": 471,
+     "mismatches": 0,
+     "outside_precondition": 25,
+     "status": "PASS",
+     "witnesses": []
+    },
+    "e": {
+     "status": "PASS",
+     "tester": {
+      "discard": 25,
+      "fail": 0,
+      "pass": 446
+     }
+    }
+   },
+   "declaration": "Velvet.Examples.StateT.incrementBy",
+   "status": "PASS"
+  }
+ },
+ "summary": {
+  "FAIL": [
+   "C16"
+  ],
+  "PASS": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "H1",
+   "H2",
+   "H3",
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ]
+ }
+}

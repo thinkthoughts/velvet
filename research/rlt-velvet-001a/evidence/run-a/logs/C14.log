@@ -1,0 +1,1 @@
+{"caption":"","data":"'RLT.Case.prog.spec' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":33},"fileName":"$WORK/scratch/C14.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":33},"severity":"information"}

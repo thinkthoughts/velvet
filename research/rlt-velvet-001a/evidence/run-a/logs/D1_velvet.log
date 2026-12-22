@@ -1,0 +1,1 @@
+{"caption":"","data":"'RLT.Case.unused_ne' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":35},"fileName":"$WORK/scratch/D1_velvet.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":35},"severity":"information"}
