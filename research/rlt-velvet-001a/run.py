@@ -322,6 +322,21 @@ code, msgs = lean_json("H3", put((HERE / "lean/FalseStatement.lean").read_text()
 errs = [m["data"].splitlines()[0] for m in msgs if m["severity"] == "error"]
 results["harness_controls"]["H3"] = verdict(code == 1 and errs == ["Type mismatch"], errors=errs)
 
+# ================================================================ diagnostics (added after registration, see AMENDMENTS.md; never counted)
+
+diag = {}
+for name, argv in (("D1_velvet", ["unused", "tester", "upstream-spin", "used"]), ("D2_plain_lean", [""])):
+    p = put((HERE / f"lean/diagnostics/{name}.lean").read_text(), name)
+    code, msgs = lean_json(name, p)
+    entry = dict(elaborates=code == 0, axioms=axioms_of(msgs), runs={})
+    for a in argv:
+        code_x, text = run(f"{name}_{a or 'main'}", ["lake", "env", "lean", "--run", p, *([a] if a else [])],
+                           BUD["nonreturn_bound_s"])
+        shown = [line for line in text.splitlines() if line.startswith("returned")]
+        entry["runs"][a or "main"] = shown[0] if shown else str(code_x)
+    diag[name] = entry
+results["diagnostics_not_counted"] = diag
+
 # ================================================================ summary
 
 checks = {}
